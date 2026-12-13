@@ -4,9 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="Ux2ofXNofCa-zBcL5K5iFr48hgx8h315Acc_8YwMnH4" />
-    <title>{{ site.title }} – Biostatistics &amp; Data Science PhD Candidate</title>
-    <meta name="description" content="{{ site.description | strip_newlines | strip }}">
+    {% assign page_title = site.title | append: ' – Biostatistics & Data Science PhD Candidate' %}
+    {% assign page_desc = site.description | strip_newlines | strip %}
+    {% assign page_image = site.data.profile.photo | absolute_url %}
+    <title>{{ page_title | escape }}</title>
+    <meta name="description" content="{{ page_desc | escape }}">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+
+    <!-- Open Graph (Slack, LinkedIn, iMessage, Facebook) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.title | escape }}">
+    <meta property="og:title" content="{{ page_title | escape }}">
+    <meta property="og:description" content="{{ page_desc | escape }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:image" content="{{ page_image }}">
+    <meta property="og:image:alt" content="{{ site.data.profile.name | escape }}">
+
+    <!-- Twitter / X card (square photo, so the compact "summary" card) -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ page_title | escape }}">
+    <meta name="twitter:description" content="{{ page_desc | escape }}">
+    <meta name="twitter:image" content="{{ page_image }}">
 
     <script type="application/ld+json">
     {
