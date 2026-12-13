@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="Ux2ofXNofCa-zBcL5K5iFr48hgx8h315Acc_8YwMnH4" />
+    <title>{{ site.title }} – Biostatistics &amp; Data Science PhD Candidate</title>
+    <meta name="description" content="{{ site.description | strip_newlines | strip }}">
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": {{ site.data.profile.name | jsonify }},
+      "url": {{ site.url | jsonify }},
+      "email": {{ site.data.profile.email | jsonify }},
+      "sameAs": {{ site.data.profile.links | where_exp: "l", "l.label != 'Email'" | map: "url" | jsonify }},
+      "jobTitle": {{ site.data.profile.job_title | jsonify }},
+      "affiliation": { "@type": "Organization", "name": {{ site.data.profile.affiliation | jsonify }} }
+    }
+    </script>
+</head>
+<body>
+<div class="page">
+    {{ content }}
+
+    <footer>
+        <span>© {{ 'now' | date: '%Y' }} {{ site.data.profile.name }}</span>
+        <a href="mailto:{{ site.data.profile.email }}" class="footer__email">{{ site.data.profile.email }}</a>
+    </footer>
+</div>
+</body>
+</html>

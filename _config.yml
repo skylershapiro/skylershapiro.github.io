@@ -1,0 +1,17 @@
+title: Skyler Shapiro
+description: >-
+  Skyler Shapiro's personal academic site with research projects,
+  teaching experience, and peer-reviewed publications.
+url: "https://skylershapiro.github.io"
+baseurl: ""
+
+# No theme and no plugins: works with GitHub Pages' default build as-is.
+markdown: kramdown
+
+exclude:
+  - scripts
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules

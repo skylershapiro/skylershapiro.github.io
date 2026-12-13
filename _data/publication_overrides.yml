@@ -1,0 +1,46 @@
+# Hand-curated extras that get merged onto whatever Google Scholar returns.
+#
+# `match` is a case-insensitive substring of the paper's title. Every other key
+# replaces the value pulled from Scholar. Useful keys:
+#   abstract   your own short summary (Scholar's abstract is used if omitted)
+#   page       link to the paper's landing page / venue page
+#   pdf        link to the PDF (or DOI)
+#   authors    full override of the author string (use * for equal contribution)
+#   venue, year, title
+#   hide: true drop a paper from the site entirely
+#
+# Papers with no entry here still show up, using Scholar's data as-is.
+
+- match: "mid-point vancomycin"
+  pdf: https://doi.org/10.1186/s12879-025-11469-2
+  abstract: >-
+    An evaluation of single mid-interval vancomycin concentrations in critically ill cancer
+    patients, assessing their ability to estimate AUC24, clearance, and volume of distribution
+    compared to Bayesian peak–trough methods, and suggesting a simpler alternative for
+    therapeutic drug monitoring.
+
+- match: "HLSTransform"
+  venue: ICML 2024 Workshop
+  authors: Andy He*, Darren Key*, Mason Bulling*, Andrew Chang*, <strong>Skyler Shapiro*</strong>, Everett Lee
+  page: https://icml.cc/virtual/2024/39603
+  pdf: https://doi.org/10.48550/arXiv.2405.00738
+  abstract: >-
+    HLSTransform is an open-source FPGA accelerator for Llama 2 that leverages High-Level
+    Synthesis and 8-bit quantization to achieve an 8.25x reduction in energy per token compared
+    to a GPU while maintaining 53% of its inference speed, demonstrating a high-efficiency
+    alternative for LLM deployment on edge hardware.
+
+- match: "Surviving Sepsis Campaign"
+  pdf: https://doi.org/10.1186/s12879-023-08745-4
+  abstract: >-
+    A systematic review assessing the generalizability of the Surviving Sepsis Campaign 2021
+    guidelines by examining racial, sex, and geographic diversity of patients enrolled in
+    supporting clinical studies, as well as demographic representation among authorship teams.
+
+- match: "ophthalmological clinical trials"
+  pdf: https://doi.org/10.1136/bmjophth-2022-001175
+  abstract: >-
+    An analysis of sociodemographic representation across ophthalmology clinical trials studying
+    conditions including diabetic retinopathy, myopia, age-related macular degeneration,
+    glaucoma, and keratoconus, identifying enrollment gaps that may limit the generalizability
+    of findings.

@@ -1,0 +1,35 @@
+name: Skyler Shapiro
+tagline: "PhD Student · Biostatistics · Duke University"
+job_title: PhD Student in Biostatistics
+affiliation: Duke University
+email: skyler.shapiro@duke.edu
+photo: /assets/img/profile.jpg
+photo_offset_y: -25   # px; shifts the crop up/down inside the square
+
+bio: >-
+  I'm a first-year PhD student in Biostatistics at Duke University. My research focuses on
+  **causal inference**, **clinical trial emulation**, and **machine learning** for health data.
+  I completed my undergraduate degree at Cornell University where I studied Biometry and
+  Statistics with a minor in Computer Science. My prior work spans drug repurposing with
+  Real-World Data, diversity across clinical trials and medical evidence, and efficient
+  inference for large language models. I'm passionate about building statistical methods and
+  computational tools that make healthcare more effective and equitable.
+
+# Used by scripts/fetch_scholar.py
+scholar_id: dGSrRTYAAAAJ
+author_name: Skyler Shapiro       # how your name should appear (it gets bolded)
+author_last_name: Shapiro         # used to detect you in Scholar's author strings
+author_first_initial: S
+max_authors: 6                    # longer author lists are shortened with "et al."
+
+links:
+  - label: Email
+    url: mailto:skyler.shapiro@duke.edu
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/skylershapiro/
+  - label: Scholar
+    url: https://scholar.google.com/citations?user=dGSrRTYAAAAJ&hl=en
+  - label: ORCID
+    url: https://orcid.org/0000-0002-6689-5543
+  - label: Scholars@Duke
+    url: https://scholars.duke.edu/person/Skyler.Shapiro

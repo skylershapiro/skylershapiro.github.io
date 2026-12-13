@@ -1,462 +1,88 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-site-verification" content="Ux2ofXNofCa-zBcL5K5iFr48hgx8h315Acc_8YwMnH4" />
-    <title>Skyler Shapiro – Biostatistics & Data Science PhD Candidate</title>
-    <meta name="description" content="Skyler Shapiro's personal academic site with research projects, teaching experience, and peer-reviewed publications.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+---
+layout: default
+---
+{% assign p = site.data.profile %}
 
-    <style>
-        :root {
-            --text: #1a1a1a;
-            --text-muted: #666;
-            --text-light: #999;
-            --bg: #ffffff;
-            --accent: #0066cc;
-        }
+<header id="about" class="hero">
+    <div class="hero__stack">
+        <img src="{{ p.photo | relative_url }}" alt="{{ p.name }}" class="hero__photo" style="object-position: 0 {{ p.photo_offset_y | default: 0 }}px;">
+        <h1>{{ p.name }}</h1>
+        <p class="hero__tag">{{ p.tagline }}</p>
+        <div class="social-row">
+            {% for l in p.links %}
+            <a href="{{ l.url }}" class="social-pill"{% unless l.url contains 'mailto:' %} target="_blank" rel="noopener"{% endunless %}>{{ l.label }}</a>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="hero__desc">
+        <div class="hero__lead">{{ p.bio | markdownify }}</div>
+    </div>
+</header>
 
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
+<main class="two-col-layout">
 
-        body {
-            font-family: "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial, sans-serif;
-            font-weight: 300;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            font-size: 18px;
-        }
-
-        /* LAYOUT */
-        .page { 
-            max-width: 1000px; 
-            margin: 0 auto; 
-            padding: 3.5rem 2rem 3rem; /* Increased top padding to push everything down */
-        }
-
-        /* HERO - Side by side, centered on page */
-        .hero {
-            display: flex;
-            flex-direction: row;
-            justify-content: center;
-            align-items: flex-start;
-            gap: 3rem;
-            margin-bottom: 5rem;
-        }
-        
-        /* Left side: Photo, Name, Tag, Socials stacked */
-        .hero__stack {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            flex-shrink: 0;
-        }
-        
-        .hero__photo {
-            width: 150px; height: 150px;
-            object-fit: cover;
-            object-position: 0 -25px;
-            margin-bottom: 1rem;
-        }
-        
-        .hero h1 {
-            font-size: 2rem;
-            font-weight: 500;
-            line-height: 1.2;
-            margin-bottom: 0.4rem;
-            letter-spacing: -0.02em;
-        }
-        
-        .hero__tag {
-            font-size: 1.1rem;
-            color: var(--text);
-            font-weight: 400;
-            margin-bottom: 1.2rem;
-        }
-
-        /* Right side: Description */
-        .hero__desc {
-            flex: 1;
-            max-width: 55ch;
-            padding-top: 3.5rem; /* Pushes the description down so it's not at the very top */
-        }
-
-        .hero__lead {
-            font-size: 1.1rem;
-            color: var(--text);
-            text-align: left;
-            line-height: 1.6;
-        }
-        .hero__lead strong { font-weight: 500; }
-
-        .social-row { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; }
-        .social-pill {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            text-decoration: none;
-        }
-        .social-pill:hover { color: var(--text); }
-
-        /* TWO COLUMN LAYOUT */
-        .two-col-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem 4rem;
-            align-items: start;
-        }
-
-        /* SECTIONS */
-        .section { margin-bottom: 2.5rem; }
-        .section__title {
-            font-size: 1.5rem;
-            font-weight: 500;
-            color: var(--text);
-            margin-bottom: 1rem;
-            letter-spacing: -0.01em;
-        }
-
-        /* TIMELINE (Used for Experience) */
-        .timeline { display: flex; flex-direction: column; }
-        .trow {
-            display: grid;
-            grid-template-columns: 85px 1fr;
-            gap: 1rem;
-            padding: 0.8rem 0;
-        }
-        .trow__date {
-            font-size: 0.85rem;
-            color: var(--text); /* Changed to black */
-            font-weight: 400;
-            line-height: 1.4;
-        }
-        .trow__title {
-            font-size: 1.1rem;
-            font-weight: 500;
-            color: var(--text);
-            margin-bottom: 0.2rem;
-        }
-        .trow__sub {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            margin-bottom: 0.4rem;
-        }
-        .trow__desc {
-            font-size: 0.95rem;
-            color: var(--text);
-            line-height: 1.5;
-        }
-        .skill-tags {
-            display: flex; flex-wrap: wrap; gap: 0.35rem;
-            margin-top: 0.5rem;
-        }
-        .skill-tag {
-            font-size: 0.75rem;
-            padding: 0.15rem 0.45rem;
-            background: #f5f5f5;
-            color: var(--text);
-        }
-
-        /* TEACHING ROWS (No left date column) */
-        .trow-teach {
-            padding: 0.8rem 0;
-        }
-
-        /* PUBLICATIONS (No left type column) */
-        .pub-list { display: flex; flex-direction: column; }
-        .pub-item {
-            display: block;
-            padding: 0.8rem 0;
-        }
-        .pub-title {
-            font-size: 1rem;
-            font-weight: 500;
-            color: var(--text);
-            margin-bottom: 0.3rem;
-            line-height: 1.35;
-        }
-        .pub-meta {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 0.3rem;
-        }
-        .pub-journal { font-style: italic; }
-        .pub-links { display: flex; gap: 0.75rem; }
-        .pub-link {
-            font-size: 0.8rem;
-            color: var(--accent);
-            text-decoration: none;
-        }
-        .pub-link:hover { text-decoration: underline; }
-        .pub-abstract-toggle {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            cursor: pointer;
-            background: none; border: none; padding: 0;
-            font-family: inherit;
-        }
-        .pub-abstract-toggle:hover { color: var(--text); }
-        .pub-abstract {
-            display: none;
-            font-size: 0.85rem;
-            color: var(--text);
-            line-height: 1.5;
-            margin-top: 0.6rem;
-            padding-left: 0.75rem;
-            border-left: 1px solid #e5e5e5;
-        }
-        .pub-abstract.open { display: block; }
-
-        /* FOOTER */
-        footer {
-            margin-top: 2rem;
-            padding-top: 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.8rem;
-            color: var(--text-light);
-        }
-        .footer__email {
-            color: var(--text-muted);
-            text-decoration: none;
-        }
-        .footer__email:hover { color: var(--text); }
-
-        /* RESPONSIVE */
-        @media (max-width: 768px) {
-            .page { padding: 2rem 1rem 2rem; }
-            
-            .hero { 
-                flex-direction: column; 
-                align-items: center; 
-                text-align: center;
-                gap: 1.5rem; 
-                margin-bottom: 3rem; 
-            }
-            .hero__desc {
-                padding-top: 0;
-            }
-            .hero__lead {
-                text-align: center;
-            }
-            .hero__photo { width: 130px; height: 130px; }
-            .hero h1 { font-size: 1.75rem; }
-            
-            .two-col-layout { 
-                grid-template-columns: 1fr; 
-                gap: 2.5rem;
-            }
-            .col-left { order: 1; }
-            .col-right { order: 2; }
-            
-            .trow { grid-template-columns: 1fr; gap: 0.3rem; }
-        }
-    </style>
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Skyler Shapiro",
-      "url": "https://skylershapiro.github.io",
-      "email": "skyler.shapiro@duke.edu",
-      "sameAs": [
-        "https://www.linkedin.com/in/skylershapiro/",
-        "https://orcid.org/0000-0002-6689-5543",
-        "https://scholars.duke.edu/person/Skyler.Shapiro",
-        "https://scholar.google.com/citations?user=dGSrRTYAAAAJ&hl=en"
-      ],
-      "jobTitle": "PhD Student in Biostatistics",
-      "affiliation": {
-        "@type": "Organization",
-        "name": "Duke University"
-      }
-    }
-    </script>
-</head>
-<body>
-
-<div class="page">
-
-    <!-- HERO -->
-    <header id="about" class="hero">
-        <!-- Left Stack: Photo, Name, Tag, Socials -->
-        <div class="hero__stack">
-            <img src="profile.jpg" alt="Skyler Shapiro" class="hero__photo">
-            <h1>Skyler Shapiro</h1>
-            <p class="hero__tag">PhD Student · Biostatistics · Duke University</p>
-            <div class="social-row">
-                <a href="mailto:skyler.shapiro@duke.edu" class="social-pill">Email</a>
-                <a href="https://www.linkedin.com/in/skylershapiro/" class="social-pill" target="_blank" rel="noopener">LinkedIn</a>
-                <a href="https://scholar.google.com/citations?user=dGSrRTYAAAAJ&hl=en" class="social-pill" target="_blank" rel="noopener">Scholar</a>
-                <a href="https://orcid.org/0000-0002-6689-5543" class="social-pill" target="_blank" rel="noopener">ORCID</a>
-                <a href="https://scholars.duke.edu/person/Skyler.Shapiro" class="social-pill" target="_blank" rel="noopener">Scholars@Duke</a>
+    <div class="col-left">
+        <section id="experience" class="section">
+            <h2 class="section__title">Research Experience</h2>
+            <div class="timeline">
+                {% for e in site.data.experience %}
+                <div class="trow">
+                    <div class="trow__date">{{ e.date }}</div>
+                    <div>
+                        <div class="trow__title">{{ e.title }}</div>
+                        <div class="trow__sub">{{ e.org }}</div>
+                        <div class="trow__desc">{{ e.desc }}</div>
+                        {% if e.tags %}
+                        <div class="skill-tags">
+                            {% for t in e.tags %}<span class="skill-tag">{{ t }}</span>{% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
             </div>
-        </div>
+        </section>
 
-        <!-- Right Side: Description -->
-        <div class="hero__desc">
-            <p class="hero__lead">
-                I'm a first-year PhD student in Biostatistics at Duke University. My research focuses on <strong>causal inference</strong>, 
-                <strong>clinical trial emulation</strong>, and <strong>machine learning</strong> for health data. 
-                I completed my undergraduate degree at Cornell University where I studied Biometry and Statistics with a minor in Computer Science. 
-                My prior work spans drug repurposing with Real-World Data, diversity across clinical trials and medical evidence, and efficient inference for large language models. 
-                I'm passionate about building statistical methods and computational tools that make healthcare more effective and equitable.
-            </p>
-        </div>
-    </header>
-
-    <main class="two-col-layout">
-
-        <!-- LEFT COLUMN: Experience, Teaching -->
-        <div class="col-left">
-            
-            <section id="experience" class="section">
-                <h2 class="section__title">Research Experience</h2>
-                <div class="timeline">
-                    <div class="trow">
-                        <div class="trow__date">May 2023 — Sep 2024</div>
-                        <div>
-                            <div class="trow__title">Research Intern</div>
-                            <div class="trow__sub">Harvard Medical School & MGH · Laboratory for Systems Pharmacology</div>
-                            <div class="trow__desc">Investigated drug repurposing for Alzheimer's and Parkinson's disease using Target Trial Emulation (explored local and federated approaches). Engineered data workflows and analysis scripts to answer clinical research questions.</div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Causal Inference</span>
-                                <span class="skill-tag">Target Trial Emulation</span>
-                                <span class="skill-tag">Federated Learning</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="trow">
-                        <div class="trow__date">May 2022 — May 2023</div>
-                        <div>
-                            <div class="trow__title">Data Science Intern</div>
-                            <div class="trow__sub">MIT Lab for Computational Physiology</div>
-                            <div class="trow__desc">Contributed to range of collaborative projects through contributions ranging from developing data engineering tools for EHR, high-performance statistical programming, and data visualization. Mentored clinician-data scientist teams and contributed educational materials for international "datathon" events hosted by MIT Critical Data</div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Data Engineering</span>
-                                <span class="skill-tag">Electronic Health Records</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="trow">
-                        <div class="trow__date">Jun 2020 — Aug 2021</div>
-                        <div>
-                            <div class="trow__title">Machine Learning Intern</div>
-                            <div class="trow__sub">Harvard Medical School</div>
-                            <div class="trow__desc">Prepared and managed clinical data using Python and R. Developed an algorithm for cleaning and translating medical records. Contributed to the construction and training of an NLP model. Conducted a literature review of public datasets focused on adverse drug reactions.</div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">NLP</span>
-                                <span class="skill-tag">Data Engineering</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="trow">
-                        <div class="trow__date">Jan 2022 — Dec 2023</div>
-                        <div>
-                            <div class="trow__title">Team Lead · Project Lead</div>
-                            <div class="trow__sub">Cornell Data Science</div>
-                            <div class="trow__desc">Led applied machine learning project teams, managed technical roadmaps, and mentored junior members.</div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">PyTorch</span>
-                                <span class="skill-tag">Project Management</span>
-                                <span class="skill-tag">Technical Leadership</span>
-                            </div>
-                        </div>
-                    </div>
+        <section id="teaching" class="section">
+            <h2 class="section__title">Teaching</h2>
+            <div class="timeline">
+                {% for t in site.data.teaching %}
+                <div class="trow-teach">
+                    <div class="trow__title">{{ t.title }}</div>
+                    <div class="trow__sub">{{ t.org }}</div>
+                    <div class="trow__desc">{{ t.desc | markdownify | remove: '<p>' | remove: '</p>' }}</div>
                 </div>
-            </section>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
 
-            <section id="teaching" class="section">
-                <h2 class="section__title">Teaching</h2>
-                <div class="timeline">
-                    <div class="trow-teach">
-                        <div class="trow__title">Graduate Teaching Assistant</div>
-                        <div class="trow__sub">Duke University · Biostatistics & Bioinformatics</div>
-                        <div class="trow__desc"><strong>BIOSTAT 821</strong> — Software Tools for Data Science · <strong>BIOSTAT 721</strong> — Introduction to Statistical Computing (2025 — Present)</div>
+    <div class="col-right">
+        <section id="publications" class="section">
+            <h2 class="section__title">Publications</h2>
+            <div class="pub-list">
+                {% for pub in site.data.publications %}
+                <div class="pub-item">
+                    <div class="pub-title">{{ pub.title }}</div>
+                    <div class="pub-meta">
+                        {{ pub.authors }}{% if pub.venue %} · <span class="pub-journal">{{ pub.venue }}</span>{% endif %}{% if pub.year %} · {{ pub.year }}{% endif %}
                     </div>
-                    <div class="trow-teach">
-                        <div class="trow__title">Teaching Assistant</div>
-                        <div class="trow__sub">MIT Lincoln Laboratory · BeaverWorks Summer Institute</div>
-                        <div class="trow__desc"><strong>Medlytics</strong>: Taught Python-based medical data analysis to middle and high school students. Covered data wrangling, EDA, neural networks, efficient computing, and NLP. (Jul – Aug 2022)</div>
+                    {% if pub.page or pub.pdf %}
+                    <div class="pub-links">
+                        {% if pub.page %}<a href="{{ pub.page }}" class="pub-link" target="_blank" rel="noopener">Page</a>{% endif %}
+                        {% if pub.pdf %}<a href="{{ pub.pdf }}" class="pub-link" target="_blank" rel="noopener">PDF</a>{% endif %}
                     </div>
-                    <div class="trow-teach">
-                        <div class="trow__title">Teaching Fellow</div>
-                        <div class="trow__sub">Harvard T.H. Chan School of Public Health</div>
-                        <div class="trow__desc"><strong>BST 209</strong>: Collaborative Data Science in Healthcare. Designed notebook for "datathon" challenge. Coached team of orthopedic surgeons building an adverse event prediction model. (Jul 2022)</div>
-                    </div>
+                    {% endif %}
+                    {% if pub.abstract %}
+                    <details class="pub-abstract">
+                        <summary>Abstract</summary>
+                        <p>{{ pub.abstract }}</p>
+                    </details>
+                    {% endif %}
                 </div>
-            </section>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
 
-        </div>
-
-        <!-- RIGHT COLUMN: Publications -->
-        <div class="col-right">
-            
-            <section id="publications" class="section">
-                <h2 class="section__title">Publications</h2>
-                <div class="pub-list">
-                    <div class="pub-item">
-                        <div class="pub-title">A pilot study evaluating mid-point vancomycin concentrations to estimate pharmacokinetics and area under the curve: a prospective study</div>
-                        <div class="pub-meta">Aseel AbuSara, Deema Abdelrahman, Wedad Awad, Jennifer Le, Skyler Shapiro, Lama Nazer · <span class="pub-journal">BMC Infectious Diseases</span> · 2025</div>
-                        <div class="pub-links">
-                            <a href="https://doi.org/10.1186/s12879-025-11469-2" class="pub-link" target="_blank" rel="noopener">PDF</a>
-                            <button class="pub-abstract-toggle" onclick="toggleAbstract(this)">Abstract</button>
-                        </div>
-                        <div class="pub-abstract">An evaluation of single mid-interval vancomycin concentrations in critically ill cancer patients, assessing their ability to estimate AUC24, clearance, and volume of distribution compared to Bayesian peak–trough methods, and suggesting a simpler alternative for therapeutic drug monitoring.</div>
-                    </div>
-                    <div class="pub-item">
-                        <div class="pub-title">HLSTransform: Energy-Efficient Llama 2 Inference on FPGAs Via High Level Synthesis</div>
-                        <div class="pub-meta">Andy He*, Darren Key*, Mason Bulling*, Andrew Chang*, Skyler Shapiro*, Everett Lee · <span class="pub-journal">ICML 2024 Workshop</span></div>
-                        <div class="pub-links">
-                            <a href="https://icml.cc/virtual/2024/39603" class="pub-link" target="_blank" rel="noopener">Page</a>
-                            <a href="https://doi.org/10.48550/arXiv.2405.00738" class="pub-link" target="_blank" rel="noopener">PDF</a>
-                            <button class="pub-abstract-toggle" onclick="toggleAbstract(this)">Abstract</button>
-                        </div>
-                        <div class="pub-abstract">HLSTransform is an open-source FPGA accelerator for Llama 2 that leverages High-Level Synthesis and 8-bit quantization to achieve an 8.25x reduction in energy per token compared to a GPU while maintaining 53% of its inference speed, demonstrating a high-efficiency alternative for LLM deployment on edge hardware.</div>
-                    </div>
-                    <div class="pub-item">
-                        <div class="pub-title">Patient diversity and author representation in clinical studies supporting the Surviving Sepsis Campaign guidelines</div>
-                        <div class="pub-meta">Lama Nazer, Aseel Abusara, Batoul Aloran, et al. · <span class="pub-journal">BMC Infectious Diseases</span> · 2023</div>
-                        <div class="pub-links">
-                            <a href="https://doi.org/10.1186/s12879-023-08745-4" class="pub-link" target="_blank" rel="noopener">PDF</a>
-                            <button class="pub-abstract-toggle" onclick="toggleAbstract(this)">Abstract</button>
-                        </div>
-                        <div class="pub-abstract">A systematic review assessing the generalizability of the Surviving Sepsis Campaign 2021 guidelines by examining racial, sex, and geographic diversity of patients enrolled in supporting clinical studies, as well as demographic representation among authorship teams.</div>
-                    </div>
-                    <div class="pub-item">
-                        <div class="pub-title">Sociodemographic disparities in ophthalmological clinical trials</div>
-                        <div class="pub-meta">Luis Filipe Nakayama, William Greig Mitchell, Skyler Shapiro, et al. · <span class="pub-journal">BMJ Open Ophthalmology</span> · 2023</div>
-                        <div class="pub-links">
-                            <a href="https://doi.org/10.1136/bmjophth-2022-001175" class="pub-link" target="_blank" rel="noopener">PDF</a>
-                            <button class="pub-abstract-toggle" onclick="toggleAbstract(this)">Abstract</button>
-                        </div>
-                        <div class="pub-abstract">An analysis of sociodemographic representation across ophthalmology clinical trials studying conditions including diabetic retinopathy, myopia, age-related macular degeneration, glaucoma, and keratoconus, identifying enrollment gaps that may limit the generalizability of findings.</div>
-                    </div>
-                </div>
-            </section>
-
-        </div>
-
-    </main>
-
-    <footer>
-        <span>© 2026 Skyler Shapiro</span>
-        <a href="mailto:skyler.shapiro@duke.edu" class="footer__email">skyler.shapiro@duke.edu</a>
-    </footer>
-
-</div>
-
-<script>
-    function toggleAbstract(btn) {
-        const abstract = btn.closest('.pub-item').querySelector('.pub-abstract');
-        const isOpen = abstract.classList.toggle('open');
-        btn.textContent = isOpen ? 'Hide' : 'Abstract';
-    }
-</script>
-
-</body>
-</html>
+</main>

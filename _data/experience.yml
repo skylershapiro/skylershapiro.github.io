@@ -1,0 +1,33 @@
+- date: May 2023 — Sep 2024
+  title: Research Intern
+  org: Harvard Medical School & MGH · Laboratory for Systems Pharmacology
+  desc: >-
+    Investigated drug repurposing for Alzheimer's and Parkinson's disease using Target Trial
+    Emulation (explored local and federated approaches). Engineered data workflows and analysis
+    scripts to answer clinical research questions.
+  tags: [Causal Inference, Target Trial Emulation, Federated Learning]
+
+- date: May 2022 — May 2023
+  title: Data Science Intern
+  org: MIT Lab for Computational Physiology
+  desc: >-
+    Contributed to a range of collaborative projects, from developing data engineering tools for
+    EHR to high-performance statistical programming and data visualization. Mentored
+    clinician-data scientist teams and contributed educational materials for international
+    "datathon" events hosted by MIT Critical Data.
+  tags: [Data Engineering, Electronic Health Records]
+
+- date: Jun 2020 — Aug 2021
+  title: Machine Learning Intern
+  org: Harvard Medical School
+  desc: >-
+    Prepared and managed clinical data using Python and R. Developed an algorithm for cleaning and
+    translating medical records. Contributed to the construction and training of an NLP model.
+    Conducted a literature review of public datasets focused on adverse drug reactions.
+  tags: [NLP, Data Engineering]
+
+- date: Jan 2022 — Dec 2023
+  title: Team Lead · Project Lead
+  org: Cornell Data Science
+  desc: Led applied machine learning project teams, managed technical roadmaps, and mentored junior members.
+  tags: [PyTorch, Project Management, Technical Leadership]
