@@ -1,7 +1,7 @@
 # skylershapiro.github.io
 
 Minimal academic site (Jekyll, no theme, no plugins, Helvetica Neue) whose
-publication list is synced from Google Scholar.
+publication list is synced from Google Scholar
 
 ## Layout
 
