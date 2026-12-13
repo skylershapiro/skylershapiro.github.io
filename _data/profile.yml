@@ -7,7 +7,7 @@ photo: /assets/img/profile.jpg
 photo_offset_y: -25   # px; shifts the crop up/down inside the square
 
 bio: >-
-  I'm a first-year PhD student in Biostatistics at Duke University. My research focuses on
+  I'm a second-year PhD student in Biostatistics at Duke University. My research focuses on
   **causal inference**, **clinical trial emulation**, and **machine learning** for health data.
   I completed my undergraduate degree at Cornell University where I studied Biometry and
   Statistics with a minor in Computer Science. My prior work spans drug repurposing with
